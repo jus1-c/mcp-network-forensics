@@ -8,12 +8,14 @@ from pydantic import BaseModel, Field
 
 class PacketLayer(BaseModel):
     """Model for a packet layer."""
+
     layer_name: str = Field(..., description="Name of the layer (e.g., 'IP', 'TCP')")
     fields: Dict[str, Any] = Field(default_factory=dict, description="Layer fields")
 
 
 class PacketSummary(BaseModel):
     """Summary model for a packet."""
+
     index: int = Field(..., description="Packet index in capture")
     timestamp: Optional[str] = Field(None, description="Packet timestamp (ISO format)")
     protocol: str = Field(..., description="Highest layer protocol")
@@ -27,12 +29,14 @@ class PacketSummary(BaseModel):
 
 class PacketDetail(PacketSummary):
     """Detailed model for a packet."""
+
     layers: List[PacketLayer] = Field(default_factory=list, description="Packet layers")
     raw_hex: Optional[str] = Field(None, description="Raw packet data in hex")
 
 
 class ProtocolStats(BaseModel):
     """Statistics for protocols."""
+
     protocol: str = Field(..., description="Protocol name")
     count: int = Field(..., description="Number of packets")
     percentage: float = Field(..., description="Percentage of total packets")
@@ -41,6 +45,7 @@ class ProtocolStats(BaseModel):
 
 class IPStats(BaseModel):
     """Statistics for IP addresses."""
+
     ip: str = Field(..., description="IP address")
     packets_sent: int = Field(..., description="Packets sent")
     packets_received: int = Field(..., description="Packets received")
@@ -50,6 +55,7 @@ class IPStats(BaseModel):
 
 class PortStats(BaseModel):
     """Statistics for ports."""
+
     port: str = Field(..., description="Port number")
     protocol: str = Field(..., description="Protocol (TCP/UDP)")
     packet_count: int = Field(..., description="Number of packets")
@@ -57,6 +63,7 @@ class PortStats(BaseModel):
 
 class TrafficStatistics(BaseModel):
     """Overall traffic statistics."""
+
     total_packets: int = Field(..., description="Total number of packets")
     total_bytes: int = Field(..., description="Total bytes")
     duration_seconds: float = Field(..., description="Capture duration")
@@ -70,6 +77,7 @@ class TrafficStatistics(BaseModel):
 
 class Conversation(BaseModel):
     """Model for a network conversation."""
+
     src_ip: str = Field(..., description="Source IP")
     dst_ip: str = Field(..., description="Destination IP")
     src_port: Optional[str] = Field(None, description="Source port")
@@ -82,6 +90,7 @@ class Conversation(BaseModel):
 
 class AnalysisResult(BaseModel):
     """Base model for analysis results."""
+
     success: bool = Field(..., description="Whether analysis succeeded")
     error_message: Optional[str] = Field(None, description="Error message if failed")
     timestamp: str = Field(default_factory=lambda: datetime.now().isoformat())
@@ -89,6 +98,7 @@ class AnalysisResult(BaseModel):
 
 class PCAPAnalysisResult(AnalysisResult):
     """Result from PCAP file analysis."""
+
     file_path: str = Field(..., description="Path to PCAP file")
     total_packets: int = Field(..., description="Total packets in file")
     analyzed_packets: int = Field(..., description="Number of packets analyzed")
@@ -100,6 +110,7 @@ class PCAPAnalysisResult(AnalysisResult):
 
 class FilterResult(AnalysisResult):
     """Result from packet filtering."""
+
     total_matching: int = Field(..., description="Total matching packets")
     returned_count: int = Field(..., description="Number of packets returned")
     packets: List[PacketSummary] = Field(default_factory=list)
@@ -109,12 +120,14 @@ class FilterResult(AnalysisResult):
 
 class AnomalyDetectionResult(AnalysisResult):
     """Result from anomaly detection."""
+
     anomalies_found: int = Field(..., description="Number of anomalies found")
     anomalies: List[Dict[str, Any]] = Field(default_factory=list)
 
 
 class ExportResult(AnalysisResult):
     """Result from export operation."""
+
     output_path: Optional[str] = Field(None, description="Path to exported file")
     records_exported: int = Field(..., description="Number of records exported")
     format: str = Field(..., description="Export format")

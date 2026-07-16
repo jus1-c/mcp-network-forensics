@@ -1,0 +1,23 @@
+{
+  "schema": "mcp-network-forensics.plugin-manifest.v1",
+  "plugin_id": "yara",
+  "version": "adapter-v1",
+  "adapter": "mcp_network_forensics.plugins.adapters:run_yara",
+  "plugin_type": "artifact-scanner",
+  "output_schema": "mcp-network-forensics.plugin-result.v1",
+  "network_access": false,
+  "required_inputs": ["target_path", "rules_path"],
+  "optional_inputs": ["recursive", "max_records", "max_files", "tool_path"],
+  "command_policy": [
+    "yara",
+    "-a",
+    "<configured-timeout>",
+    "<local-rules>",
+    "--scan-list",
+    "<managed-scan-list>"
+  ],
+  "limitations": [
+    "Requires a pre-installed YARA binary.",
+    "Symlinks are skipped and file count, file size, output, and timeout budgets apply."
+  ]
+}

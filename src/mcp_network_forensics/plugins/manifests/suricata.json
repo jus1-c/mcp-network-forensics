@@ -1,0 +1,24 @@
+{
+  "schema": "mcp-network-forensics.plugin-manifest.v1",
+  "plugin_id": "suricata",
+  "version": "adapter-v1",
+  "adapter": "mcp_network_forensics.plugins.adapters:run_suricata",
+  "plugin_type": "ids-analyzer",
+  "output_schema": "mcp-network-forensics.plugin-result.v1",
+  "network_access": false,
+  "required_inputs": ["pcap_path", "config_path"],
+  "optional_inputs": ["rule_path", "max_records", "tool_path"],
+  "command_policy": [
+    "suricata",
+    "-c",
+    "<local-yaml>",
+    "-r",
+    "<local-pcap>",
+    "-l",
+    "<managed-log-dir>"
+  ],
+  "limitations": [
+    "Requires a pre-installed Suricata binary and operator-supplied YAML configuration.",
+    "EVE JSON is read only from the managed log directory."
+  ]
+}

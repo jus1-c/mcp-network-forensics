@@ -1,0 +1,22 @@
+{
+  "schema": "mcp-network-forensics.plugin-manifest.v1",
+  "plugin_id": "zeek",
+  "version": "adapter-v1",
+  "adapter": "mcp_network_forensics.plugins.adapters:run_zeek",
+  "plugin_type": "network-analyzer",
+  "output_schema": "mcp-network-forensics.plugin-result.v1",
+  "network_access": false,
+  "required_inputs": ["pcap_path"],
+  "optional_inputs": ["max_records", "tool_path"],
+  "command_policy": [
+    "zeek",
+    "-r",
+    "<local-pcap>",
+    "LogAscii::use_json=T",
+    "Log::default_logdir=<managed-temp-dir>"
+  ],
+  "limitations": [
+    "Requires a pre-installed Zeek binary.",
+    "Only JSON log records emitted within the managed temporary directory are returned."
+  ]
+}
